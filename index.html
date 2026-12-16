@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/cta-marca.css">
+<link rel="stylesheet" href="css/calc.css">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -45,6 +46,7 @@
   <nav class="nav__menu" aria-label="Principal">
     <a href="#destaques">Destaques</a>
     <a href="#servicos">Serviços</a>
+    <a href="#calculadora">Calculadora</a>
     <a href="#como">Como funciona</a>
     <a href="#sobre">Sobre</a>
     <a href="#faq">Dúvidas</a>
@@ -53,7 +55,7 @@
   <button class="nav__burger" id="burger" aria-label="Abrir menu"><i></i><i></i></button>
 </header>
 <div class="mnav" id="mnav">
-  <a href="#destaques">Destaques</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a>
+  <a href="#destaques">Destaques</a><a href="#servicos">Serviços</a><a href="#calculadora">Calculadora</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a>
   <a class="btn btn--pill btn--green" data-wa="Olá, KWIK! Vim pelo site e quero falar com um contador." href="#">Chamar no WhatsApp</a>
 </div>
 
@@ -302,6 +304,70 @@
   </div>
 </section>
 
+<!-- ============ CALCULADORA TRIBUTÁRIA ============ -->
+<section class="calc" id="calculadora">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="tag rv">Calculadora tributária gratuita</p>
+        <h2 class="h-xl rv">Quanto você pode <span class="serif">economizar?</span></h2>
+      </div>
+      <p class="sec-head__p rv">Compare em segundos o imposto no MEI, Simples Nacional, Lucro Presumido e na CLT. Descubra o regime mais leve para o seu faturamento.</p>
+    </div>
+    <div class="calc__grid">
+      <form class="calc__form rv" id="cForm" novalidate>
+        <p class="calc__step"><span>1</span>Dados do seu negócio</p>
+        <label class="cfield">
+          <span class="cfield__l">Faturamento mensal</span>
+          <span class="cfield__money"><i>R$</i><input id="cFat" inputmode="numeric" autocomplete="off" placeholder="0,00" aria-describedby="cErr"></span>
+          <span class="cfield__chips"><button type="button" data-fat="10000">10 mil</button><button type="button" data-fat="30000">30 mil</button><button type="button" data-fat="100000">100 mil</button><button type="button" data-fat="500000">500 mil</button></span>
+          <small class="cfield__err" id="cErr" role="alert"></small>
+        </label>
+        <label class="cfield">
+          <span class="cfield__l">Atividade da empresa</span>
+          <span class="cfield__sel"><select id="cAt"></select></span>
+        </label>
+        <div class="cfield" id="cIssBox">
+          <span class="cfield__l">ISS do seu município</span>
+          <span class="cseg"><button type="button" data-iss=".02">2%</button><button type="button" data-iss=".03">3%</button><button type="button" class="on" data-iss=".05">5%</button></span>
+          <small class="cfield__hint">Em São Luís a alíquota geral é 5%.</small>
+        </div>
+        <button class="btn btn--green btn--lg calc__go" type="submit">Calcular e comparar regimes <span class="arr">→</span></button>
+        <p class="calc__fine">Estimativa gratuita e sem cadastro. Não substitui a análise de um contador.</p>
+      </form>
+
+      <div class="calc__res" id="cRes" aria-live="polite">
+        <div class="calc__empty">
+          <div class="ghost"><i></i><i></i><i></i><i></i></div>
+          <p><b>Seu comparativo aparece aqui.</b>Digite o faturamento e escolha a atividade.</p>
+        </div>
+        <div class="calc__full">
+          <p class="calc__k">Sua economia estimada</p>
+          <p class="calc__eco" id="cEco">R$ 0,00</p>
+          <p class="calc__ecol" id="cEcoLbl"></p>
+          <dl class="calc__stats">
+            <div><dt>Faturamento anual</dt><dd id="cAno"></dd></div>
+            <div><dt>Melhor regime</dt><dd id="cBest" class="g"></dd></div>
+            <div><dt>Carga no melhor regime</dt><dd id="cCarga"></dd></div>
+          </dl>
+          <ul class="calc__rows" id="cRows"></ul>
+          <a class="btn btn--green btn--lg calc__cta" id="cGo" href="#" target="_blank" rel="noopener">Quero pagar menos imposto <span class="arr">→</span></a>
+          <details class="calc__prem">
+            <summary>Como calculamos</summary>
+            <ul>
+              <li>Simples Nacional pelas tabelas da LC 123/2006, com faturamento dos últimos 12 meses igual ao mensal × 12. Atividades com Fator R consideram pró-labore de pelo menos 28% do faturamento.</li>
+              <li>Lucro Presumido com presunção de 32% para serviços (8% IRPJ e 12% CSLL no comércio), IRPJ 15% + adicional de 10%, CSLL 9%, PIS 0,65% e COFINS 3% cumulativos.</li>
+              <li>CLT com a tabela do INSS 2026 e IRRF com a isenção até R$ 5 mil (Lei 15.270/2025). FGTS é pago pelo empregador e não sai do salário.</li>
+              <li>Não entram: INSS sobre o pró-labore, ICMS no Lucro Presumido, benefícios fiscais, a fase de teste da CBS/IBS de 2026 e a mensalidade da contabilidade.</li>
+              <li>Valores ilustrativos. O enquadramento final depende do CNAE, da cidade e da folha de pagamento.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MONTE SEU ATENDIMENTO ============ -->
 <section class="quiz" id="comecar">
   <div class="wrap quiz__in">
@@ -465,5 +531,6 @@
 <script src="js/app.js"></script>
 <script type="module" src="js/voxel.js"></script>
 <script type="module" src="js/cta-marca.js"></script>
+<script src="js/calc.js" defer></script>
 </body>
 </html>
