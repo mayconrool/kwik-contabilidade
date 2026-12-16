@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/cta-marca.css">
 <link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/planos.css">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -47,6 +48,8 @@
     <a href="#destaques">Destaques</a>
     <a href="#servicos">Serviços</a>
     <a href="#calculadora">Calculadora</a>
+    <a href="#planos">Planos</a>
+    <a href="#indica">Indica</a>
     <a href="#como">Como funciona</a>
     <a href="#sobre">Sobre</a>
     <a href="#faq">Dúvidas</a>
@@ -55,7 +58,7 @@
   <button class="nav__burger" id="burger" aria-label="Abrir menu"><i></i><i></i></button>
 </header>
 <div class="mnav" id="mnav">
-  <a href="#destaques">Destaques</a><a href="#servicos">Serviços</a><a href="#calculadora">Calculadora</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a>
+  <a href="#destaques">Destaques</a><a href="#servicos">Serviços</a><a href="#calculadora">Calculadora</a><a href="#planos">Planos</a><a href="#indica">KWIK Indica</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a>
   <a class="btn btn--pill btn--green" data-wa="Olá, KWIK! Vim pelo site e quero falar com um contador." href="#">Chamar no WhatsApp</a>
 </div>
 
@@ -351,6 +354,7 @@
             <div><dt>Carga no melhor regime</dt><dd id="cCarga"></dd></div>
           </dl>
           <ul class="calc__rows" id="cRows"></ul>
+          <a class="calc__plano" id="cPlano" href="#planos"></a>
           <a class="btn btn--green btn--lg calc__cta" id="cGo" href="#" target="_blank" rel="noopener">Quero pagar menos imposto <span class="arr">→</span></a>
           <details class="calc__prem">
             <summary>Como calculamos</summary>
@@ -364,6 +368,30 @@
           </details>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANOS E PREÇOS ============ -->
+<section class="planos" id="planos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="tag rv">Planos e preços</p>
+        <h2 class="h-xl rv">Um plano do <span class="serif">tamanho da sua empresa.</span></h2>
+      </div>
+      <p class="sec-head__p rv">Mensalidade fixa, sem taxa escondida e sem fidelidade. Abertura de empresa grátis em qualquer plano anual.</p>
+    </div>
+    <div class="ptabs rv" role="tablist" aria-label="Regime tributário">
+      <button role="tab" class="on" aria-selected="true" data-reg="sn">Simples Nacional</button>
+      <button role="tab" aria-selected="false" data-reg="lp">Lucro Presumido</button>
+      <button role="tab" aria-selected="false" data-reg="mei">MEI</button>
+      <button role="tab" aria-selected="false" data-reg="lr">Lucro Real</button>
+    </div>
+    <div class="pgrid" id="pGrid"></div>
+    <div class="padd rv">
+      <p><b>Serviços avulsos</b>Contrate só quando precisar.</p>
+      <ul><li>Certificado digital</li><li>Declaração de Imposto de Renda</li><li>ITR</li><li>Baixa de empresa</li><li>Alteração contratual</li><li>Regularização de pendências</li></ul>
     </div>
   </div>
 </section>
@@ -469,6 +497,40 @@
   </div>
 </section>
 
+<!-- ============ KWIK INDICA ============ -->
+<section class="indica" id="indica">
+  <div class="wrap indica__in">
+    <div class="indica__side">
+      <p class="tag rv">KWIK Indica</p>
+      <h2 class="h-xl rv">Sua indicação <span class="serif">vira dinheiro.</span></h2>
+      <p class="rv">Conhece alguém que precisa de contador? Indique a KWIK. Quando a empresa fechar contrato, você recebe uma comissão no PIX. Não precisa ser cliente.</p>
+      <ol class="isteps rv">
+        <li><b>Indique</b><span>Mande o contato pelo formulário ou pelo WhatsApp.</span></li>
+        <li><b>A KWIK atende</b><span>A gente conversa, entende a empresa e faz a proposta.</span></li>
+        <li><b>Você recebe</b><span>Contrato fechado, a comissão cai no seu PIX.</span></li>
+      </ol>
+      <div class="irew rv">
+        <div><small>Simples Nacional ou Lucro Presumido</small><b>R$ 100</b><span>por empresa que fechar</span></div>
+        <div><small>Lucro Real</small><b>R$ 300</b><span>por empresa que fechar</span></div>
+        <div><small>MEI</small><b>R$ 20</b><span>por MEI que fechar</span></div>
+      </div>
+      <p class="indica__fine rv">Indicou 5 empresas no ano? A próxima comissão vem em dobro.</p>
+    </div>
+    <form class="iform rv" id="iForm" novalidate>
+      <h3>Fazer uma indicação</h3>
+      <label><span>Seu nome</span><input id="iEu" autocomplete="name" placeholder="Como você se chama"></label>
+      <label><span>Quem você está indicando</span><input id="iEle" placeholder="Nome da pessoa ou da empresa"></label>
+      <label><span>WhatsApp do indicado <em>(opcional)</em></span><input id="iTel" inputmode="tel" placeholder="(98) 9 0000-0000"></label>
+      <label><span>O que ele precisa</span>
+        <span class="cfield__sel"><select id="iTipo"><option>Abrir empresa</option><option>Trocar de contador</option><option>Empresa no Simples Nacional</option><option>Empresa no Lucro Presumido ou Real</option><option>MEI</option><option>Imposto de Renda (pessoa física)</option></select></span>
+      </label>
+      <small class="cfield__err" id="iErr" role="alert"></small>
+      <button class="btn btn--green btn--lg" type="submit">Enviar indicação no WhatsApp <span class="arr">→</span></button>
+      <p class="iform__fine">Você conversa direto com a equipe KWIK. A comissão é paga após o primeiro pagamento do indicado.</p>
+    </form>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="faq" id="faq">
   <div class="wrap faq__in">
@@ -532,5 +594,6 @@
 <script type="module" src="js/voxel.js"></script>
 <script type="module" src="js/cta-marca.js"></script>
 <script src="js/calc.js" defer></script>
+<script src="js/planos.js" defer></script>
 </body>
 </html>

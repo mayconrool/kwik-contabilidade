@@ -159,6 +159,15 @@
     var ecoEl = $('#cEco'); ecoEl.textContent = money(Math.max(0, eco)); fit(ecoEl);
     var keep = ecoEl.style.fontSize; countUp(ecoEl, Math.max(0, eco)); ecoEl.style.fontSize = keep;
 
+    var P = window.KWIK_PLANOS, pl = null, plEl = $('#cPlano');
+    if (P) {
+      if (best.id === 'mei') pl = P.mei.itens[0];
+      else if (best.id === 'sn') pl = P.sn.itens[m <= 25000 ? 0 : m <= 80000 ? 1 : 2];
+      else pl = P.lp.itens[m <= 150000 ? 0 : m <= 400000 ? 1 : 2];
+    }
+    plEl.hidden = !pl;
+    if (pl) plEl.innerHTML = '<small>Plano KWIK recomendado</small><b>' + pl.n + ' · ' + (best.id === 'mei' ? 'MEI' : best.n) + '</b><span>' +
+      (pl.p ? money(pl.p) + '/mês' : 'Sob consulta') + ' <i>Ver planos →</i></span>';
     var msg = 'Olá, KWIK! Fiz a simulação na calculadora do site.\n' +
       'Faturamento: ' + money(m) + '/mês\nAtividade: ' + at.n +
       '\nMelhor regime estimado: ' + best.n + ' (' + money(best.tax) + '/mês de imposto)\nQuero uma análise tributária.';
