@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KWIK Contabilidade Inteligente | Contabilidade 100% digital em São Luís</title>
+<meta name="description" content="Contabilidade 100% digital para pequenas, médias e grandes empresas e para pessoa física. Abertura de empresa, troca de contador, baixa de empresa, Imposto de Renda e ITR. KWIK, São Luís - MA.">
+<meta name="theme-color" content="#F3F0E8">
+<meta property="og:title" content="KWIK Contabilidade Inteligente">
+<meta property="og:description" content="Ordem nos números para o seu negócio crescer. Contabilidade 100% digital.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/logo-kwik.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/planos.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader lk-sky" id="loader" aria-hidden="true">
+  <svg class="scribble" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><g><path pathLength="1" d="M-60,180 C260,-60 760,40 700,330 C650,580 240,640 260,420 C280,220 760,260 820,520 C880,800 420,960 330,760 C250,580 620,470 560,640"/></g></svg>
+  <div class="lockup lockup--row lk-txt"><svg class="lk lk-anim" viewBox="-34 -18 636 584" aria-hidden="true"><path class="lk-frame" pathLength="1" d="M592,-8 H-24 V556 H592 Z"/><path class="lk-b1" d="M63,316 L0,366 L0,547 L65,547 Z"/><path class="lk-b2" d="M168,200 L93,260 L93,547 L170,547 Z"/><path class="lk-stem" d="M200,104 H277 V547 H200 Z"/><path class="lk-leg" d="M304,375 L459,547 L580,547 L362,321 Z"/><path class="lk-arrow" d="M581,0 L428,40 L458,70 L280,254 L280,357 L515,128 L545,156 Z"/></svg><div class="lockup__t"><span class="lockup__w"><i style="--n:0">K</i><i style="--n:1">W</i><i style="--n:2">I</i><i style="--n:3">K</i></span><span class="lockup__s">Contabilidade inteligente</span></div></div>
+  <div class="loader__hud"><div><span>00 / KWIK</span><span>São Luís - MA</span></div><div><span>contabilidade inteligente</span><span class="loader__pct"><b id="loaderPct">0</b>%</span><span>100% digital</span></div></div>
+</div>
+
+<!-- fundo que muda de cor por capítulo + palco 3D -->
+<div class="bg" id="bg"></div>
+<div class="stage" id="stage" aria-hidden="true"></div>
+<div class="logo2d" id="logo2d" aria-hidden="true"><div class="logo2d__float"><svg class="lk lk-anim" viewBox="-34 -18 636 584" aria-hidden="true"><path class="lk-frame" pathLength="1" d="M592,-8 H-24 V556 H592 Z"/><path class="lk-b1" d="M63,316 L0,366 L0,547 L65,547 Z"/><path class="lk-b2" d="M168,200 L93,260 L93,547 L170,547 Z"/><path class="lk-stem" d="M200,104 H277 V547 H200 Z"/><path class="lk-leg" d="M304,375 L459,547 L580,547 L362,321 Z"/><path class="lk-arrow" d="M581,0 L428,40 L458,70 L280,254 L280,357 L515,128 L545,156 Z"/></svg></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#topo" class="nav__logo" aria-label="KWIK Contabilidade Inteligente">
+    <svg class="lk" viewBox="-34 -18 636 584" aria-hidden="true"><path class="lk-frame" pathLength="1" d="M592,-8 H-24 V556 H592 Z"/><path class="lk-b1" d="M63,316 L0,366 L0,547 L65,547 Z"/><path class="lk-b2" d="M168,200 L93,260 L93,547 L170,547 Z"/><path class="lk-stem" d="M200,104 H277 V547 H200 Z"/><path class="lk-leg" d="M304,375 L459,547 L580,547 L362,321 Z"/><path class="lk-arrow" d="M581,0 L428,40 L458,70 L280,254 L280,357 L515,128 L545,156 Z"/></svg>
+    <span>KWIK<small>contabilidade inteligente</small></span>
+  </a>
+  <nav class="nav__menu" aria-label="Principal">
+    <a href="#destaques">Destaques</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#planos">Planos</a>
+    <a href="#indica">Indica</a>
+    <a href="#como">Como funciona</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#faq">Dúvidas</a>
+  </nav>
+  <a class="btn btn--pill btn--dark nav__cta" data-wa="Olá, KWIK! Vim pelo site e quero falar com um contador." href="#">Falar com contador</a>
+  <button class="nav__burger" id="burger" aria-label="Abrir menu"><i></i><i></i></button>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#destaques">Destaques</a><a href="#servicos">Serviços</a><a href="#calculadora">Calculadora</a><a href="#planos">Planos</a><a href="#indica">KWIK Indica</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a>
+  <a class="btn btn--pill btn--green" data-wa="Olá, KWIK! Vim pelo site e quero falar com um contador." href="#">Chamar no WhatsApp</a>
+</div>
+
+<!-- trilho lateral de progresso (detalhe temático) -->
+<aside class="rail" id="rail" aria-hidden="true">
+  <div class="rail__pct"><b id="railPct">0</b>%</div>
+  <div class="rail__bar"><i id="railFill"></i></div>
+  <div class="rail__lbl" id="railLbl">00 / O começo</div>
+</aside>
+
+<main id="topo">
+
+<!-- ============ HERO ============ -->
+<section class="hero station" data-shape="logo" data-bg="#F3F0E8" data-x="0.6" data-op="0" data-l2d="1" data-label="00 / O começo">
+  <div class="wrap hero__in">
+    <p class="eyebrow rv"><span class="dot"></span> Contabilidade inteligente · 100% digital · São Luís - MA</p>
+    <h1 class="hero__title rv">
+      <span class="line">Ordem nos</span>
+      <span class="line">números,</span>
+      <span class="line serif">crescimento</span>
+      <span class="line">no negócio.</span>
+    </h1>
+    <p class="hero__sub rv">A KWIK cuida da contabilidade, do fiscal e do financeiro de <b>pequenas, médias e grandes empresas</b>, e do seu Imposto de Renda também. Tudo pelo celular, sem papelada e sem juridiquês.</p>
+    <div class="hero__ctas rv">
+      <a class="btn btn--green btn--lg" data-wa="Olá, KWIK! Quero falar com um contador." href="#">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        Falar com um contador
+      </a>
+      <a class="btn btn--ghost btn--lg" href="#destaques">Ver serviços em destaque <span class="arr">↓</span></a>
+    </div>
+    <ul class="hero__facts rv">
+      <li><b data-count="49">0</b><span>serviços para empresa<br>e pessoa física</span></li>
+      <li><b>100%</b><span>digital, do primeiro<br>contato à reunião</span></li>
+      <li><b>0</b><span>taxa surpresa<br>nos honorários</span></li>
+    </ul>
+  </div>
+  <div class="scrollhint"><span>Role e veja os números se organizarem</span><i></i></div>
+</section>
+
+<!-- ============ MANIFESTO / MISSÃO ============ -->
+<section class="manifesto station" data-shape="logo" data-bg="#0C1A13" data-x="-0.5" data-op="0" data-l2d="1" data-label="00 / A missão" id="missao">
+  <div class="wrap manifesto__in">
+    <p class="tag rv">Por que a KWIK existe</p>
+    <p class="manifesto__big rv" id="manifestoBig">Para você pagar <em>só o imposto que deve</em>, entender os próprios números e crescer com segurança.</p>
+    <div class="manifesto__cols">
+      <div class="rv">
+        <h3>Missão</h3>
+        <p>Cuidar da contabilidade, do fiscal e da gestão financeira de <b>pequenas, médias e grandes empresas</b> com agilidade e clareza, para que o empreendedor pague só o imposto devido, entenda seus números e tome decisões melhores.</p>
+      </div>
+      <div class="rv">
+        <h3>Visão</h3>
+        <p>Ser a contabilidade inteligente de referência no Maranhão, lembrada por transformar obrigação fiscal em estratégia de crescimento.</p>
+      </div>
+    </div>
+    <div class="example rv">
+      <span class="example__lbl">Clareza na prática</span>
+      <div class="example__row">
+        <span>Pagou <b>R$ 100</b>:</span>
+        <span class="example__bar"><i class="a" style="--w:75%">R$ 75 na sua conta</i><i class="b" style="--w:25%">R$ 25 ao Fisco</i></span>
+      </div>
+      <small>Exemplo ilustrativo do jeito KWIK de explicar. O valor real depende do seu regime e da sua atividade.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESTAQUES ============ -->
+<section class="intro-dest station" id="destaques" data-shape="logo" data-bg="#F3F0E8" data-x="0" data-y="0.6" data-op="0" data-label="Em destaque">
+  <div class="wrap">
+    <p class="tag rv">Em destaque</p>
+    <h2 class="h-xl rv">Os 5 caminhos <span class="serif">mais procurados</span></h2>
+    <div class="dest-index rv">
+      <a href="#abertura"><small>PJ · 01</small>Abertura de empresa</a>
+      <a href="#mudar"><small>PJ · 02</small>Mudar de contador</a>
+      <a href="#baixa"><small>PJ · 03</small>Encerrar a empresa</a>
+      <a href="#irpf"><small>PF · 04</small>Imposto de Renda</a>
+      <a href="#itr"><small>PF · 05</small>ITR</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 ABERTURA -->
+<section class="chapter station" id="abertura" data-shape="building" data-bg="#E4F0E2" data-x="0.5" data-label="01 / Abertura">
+  <div class="wrap chapter__in">
+    <div class="chapter__card">
+      <p class="chapter__kicker rv"><span>01</span> Pessoa jurídica · CNPJ</p>
+      <h2 class="chapter__title rv">Abra sua empresa <span class="serif">do jeito certo.</span></h2>
+      <p class="chapter__txt rv">Do primeiro rascunho ao CNPJ ativo. A gente escolhe com você a atividade (CNAE), a natureza jurídica (tipo de empresa) e o regime mais econômico, simulando <b>Simples Nacional, Lucro Presumido e Lucro Real</b> antes de recomendar. Você acompanha cada etapa pelo WhatsApp.</p>
+      <ul class="checks rv">
+        <li>Simulação de regime tributário antes de abrir</li>
+        <li>Contrato social e registro do CNPJ</li>
+        <li>Inscrições, alvarás e licenças</li>
+        <li>Desenquadramento do MEI e migração para ME</li>
+      </ul>
+      <a class="btn btn--dark rv" data-wa="Olá, KWIK! Quero abrir minha empresa (CNPJ)." href="#">Quero abrir minha empresa <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 MUDAR DE CONTADOR -->
+<section class="chapter station" id="mudar" data-shape="swap" data-bg="#FFFFFF" data-x="-0.5" data-label="02 / Troca de contador">
+  <div class="wrap chapter__in chapter__in--right">
+    <div class="chapter__card">
+      <p class="chapter__kicker rv"><span>02</span> Pessoa jurídica · para quem já tem empresa</p>
+      <h2 class="chapter__title rv">Mudar de contador <span class="serif">sem dor de cabeça.</span></h2>
+      <p class="chapter__txt rv">Quer trocar de contabilidade? A transição é simples e não para a sua operação. A KWIK conversa com o contador atual, recebe os arquivos e as obrigações em andamento, revisa o que ficou para trás e assume com tudo organizado.</p>
+      <ul class="checks rv">
+        <li>Transição combinada com o contador anterior</li>
+        <li>Revisão de pendências e certidões</li>
+        <li>Diagnóstico tributário da empresa</li>
+        <li>Folha, notas e guias sem interrupção</li>
+      </ul>
+      <a class="btn btn--dark rv" data-wa="Olá, KWIK! Já tenho empresa e quero mudar de contador." href="#">Quero mudar de contador <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 BAIXA -->
+<section class="chapter chapter--dark station" id="baixa" data-shape="check" data-bg="#0C1A13" data-x="0.5" data-label="03 / Baixa de empresa">
+  <div class="wrap chapter__in">
+    <div class="chapter__card">
+      <p class="chapter__kicker rv"><span>03</span> Pessoa jurídica · encerramento</p>
+      <h2 class="chapter__title rv">Encerrar a empresa <span class="serif">e dormir tranquilo.</span></h2>
+      <p class="chapter__note rv">O nome técnico é <b>baixa de empresa</b> (ou baixa do CNPJ).</p>
+      <p class="chapter__txt rv">Fechar um CNPJ não é só parar de usar. Se a baixa não é feita, as declarações, guias e multas continuam chegando. A KWIK levanta tudo o que está pendente, resolve e encerra a empresa em todos os órgãos, do jeito certo.</p>
+      <ul class="checks rv">
+        <li>Levantamento de débitos e pendências</li>
+        <li>Parcelamento de dívidas, se precisar</li>
+        <li>Declarações finais de encerramento</li>
+        <li>Baixa na Junta Comercial ou Cartório, Receita, Estado e Prefeitura (via REDESIM)</li>
+      </ul>
+      <a class="btn btn--green rv" data-wa="Olá, KWIK! Preciso encerrar (dar baixa) na minha empresa." href="#">Quero encerrar minha empresa <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 IRPF -->
+<section class="chapter station" id="irpf" data-shape="percent" data-bg="#F4EAD6" data-x="-0.5" data-label="04 / Imposto de Renda">
+  <div class="wrap chapter__in chapter__in--right">
+    <div class="chapter__card">
+      <p class="chapter__kicker rv"><span>04</span> Pessoa física · CPF</p>
+      <h2 class="chapter__title rv">Imposto de Renda <span class="serif">feito com cuidado.</span></h2>
+      <p class="chapter__txt rv">Declaração anual completa, feita com cuidado: conferimos rendimentos, deduções e bens para reduzir o risco de malha fina e de pagar imposto a mais. Você manda os documentos pelo celular e a gente faz o resto.</p>
+      <ul class="checks rv">
+        <li>Declaração anual completa (IRPF)</li>
+        <li>Carnê-Leão para quem recebe de pessoa física ou do exterior</li>
+        <li>Ganho de capital na venda de imóveis, veículos e outros bens</li>
+        <li>Gestão do MEI e DASN-SIMEI</li>
+      </ul>
+      <a class="btn btn--dark rv" data-wa="Olá, KWIK! Quero fazer minha declaração de Imposto de Renda." href="#">Quero declarar meu IR <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ITR -->
+<section class="chapter station" id="itr" data-shape="field" data-bg="#DFE9D0" data-x="0.5" data-label="05 / ITR">
+  <div class="wrap chapter__in">
+    <div class="chapter__card">
+      <p class="chapter__kicker rv"><span>05</span> Pessoa física · imóvel rural</p>
+      <h2 class="chapter__title rv">ITR em dia, <span class="serif">terra tranquila.</span></h2>
+      <p class="chapter__txt rv">O ITR (Imposto Territorial Rural) é o imposto anual sobre o imóvel rural, declarado à Receita pela DITR. A KWIK cuida da declaração, do cálculo e da guia, para você não ter surpresa nem multa por atraso.</p>
+      <ul class="checks rv">
+        <li>Declaração anual do ITR (DITR)</li>
+        <li>Cálculo e emissão da guia do imposto</li>
+        <li>Conferência de áreas, CAR/ADA e valor da terra nua (VTN)</li>
+        <li>Orientação para quem está com declaração atrasada</li>
+      </ul>
+      <a class="btn btn--dark rv" data-wa="Olá, KWIK! Tenho imóvel rural e preciso declarar o ITR." href="#">Quero declarar o ITR <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section class="quem station" data-shape="logo" data-bg="#F3F0E8" data-x="0" data-y="0" data-op="0" data-label="06 / Para quem">
+  <div class="wrap">
+    <p class="tag rv">Para quem é a KWIK</p>
+    <h2 class="quem__big rv">Pequenas, médias <span class="serif">e grandes</span> empresas.</h2>
+    <p class="quem__sub rv">E também para você, pessoa física. O mesmo cuidado para quem está abrindo o primeiro CNPJ e para quem já fatura alto.</p>
+    <div class="marquee rv" aria-hidden="true">
+      <div class="marquee__track">
+        <span>MEI</span><span>Prestadores de serviço</span><span>Comércio</span><span>Indústria</span><span>Profissionais liberais</span><span>Clínicas</span><span>Produtores rurais</span><span>Pessoa física</span>
+        <span>MEI</span><span>Prestadores de serviço</span><span>Comércio</span><span>Indústria</span><span>Profissionais liberais</span><span>Clínicas</span><span>Produtores rurais</span><span>Pessoa física</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATÁLOGO ============ -->
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="tag rv">Tudo o que a KWIK faz</p>
+        <h2 class="h-xl rv"><b data-count="49">0</b> serviços, <span class="serif">um só lugar.</span></h2>
+      </div>
+      <p class="sec-head__p rv">Escolha o seu perfil e veja tudo o que fica nas nossas mãos. Todos os serviços são prestados no modelo digital.</p>
+    </div>
+
+    <div class="tabs rv" role="tablist">
+      <button class="tab is-on" role="tab" data-tab="pj">Contabilidade para empresas <em>31</em></button>
+      <button class="tab" role="tab" data-tab="bpo">BPO financeiro e consultoria <em>13</em></button>
+      <button class="tab" role="tab" data-tab="pf">Pessoa física <em>5</em></button>
+    </div>
+
+    <div class="panel is-on" data-panel="pj">
+      <article class="svc">
+        <header><span class="svc__n">06</span><h3>Contabilidade</h3><p>Seus números organizados e dentro da lei</p></header>
+        <ul><li>Escrituração contábil</li><li>Balanço patrimonial e DRE</li><li>ECD e ECF (SPED)</li><li>Balancetes mensais</li><li>Conciliação contábil</li><li>Relatórios gerenciais</li></ul>
+      </article>
+      <article class="svc">
+        <header><span class="svc__n">10</span><h3>Fiscal e tributário</h3><p>Pagar só o imposto que é devido</p></header>
+        <ul><li>Simples Nacional (DAS)</li><li>ICMS, ISS e IPI</li><li>DCTFWeb e DEFIS</li><li>Análise do Fator R</li><li>Recuperação de créditos tributários</li><li>Lucro Presumido e Lucro Real</li><li>EFD ICMS/IPI e EFD-Contribuições</li><li>Planejamento tributário</li><li>Monofásicos e ICMS-ST</li><li>Reforma Tributária (IBS/CBS)</li></ul>
+      </article>
+      <article class="svc">
+        <header><span class="svc__n">07</span><h3>Departamento pessoal</h3><p>Sua equipe em dia com o eSocial</p></header>
+        <ul><li>Folha de pagamento</li><li>Admissão e rescisão</li><li>eSocial e FGTS Digital</li><li>Gestão de benefícios</li><li>Pró-labore dos sócios</li><li>Férias e 13º salário</li><li>Ponto e banco de horas</li></ul>
+      </article>
+      <article class="svc">
+        <header><span class="svc__n">08</span><h3>Abertura e legalização</h3><p>Da abertura à baixa da empresa</p></header>
+        <ul><li>Abertura de empresa (CNPJ)</li><li>Alteração contratual</li><li>Alvarás e licenças</li><li>Parcelamento de dívidas</li><li>Desenquadramento do MEI e migração para ME</li><li>Baixa de empresa</li><li>Certidões negativas</li><li>Regularização de pendências</li></ul>
+      </article>
+    </div>
+
+    <div class="panel" data-panel="bpo">
+      <article class="svc">
+        <header><span class="svc__n">06</span><h3>BPO financeiro</h3><p>O financeiro da empresa sem dor de cabeça</p></header>
+        <ul><li>Contas a pagar e a receber</li><li>Fluxo de caixa</li><li>Painel financeiro online</li><li>Conciliação bancária</li><li>Emissão de notas fiscais</li><li>Cobrança de clientes</li></ul>
+      </article>
+      <article class="svc">
+        <header><span class="svc__n">07</span><h3>Consultoria e gestão</h3><p>Decisões com base em números</p></header>
+        <ul><li>Consultoria empresarial</li><li>Planejamento e controle</li><li>Apoio em licitações</li><li>Cálculo judicial</li><li>Custo e formação de preço</li><li>Crédito bancário (BNB)</li><li>Reunião de resultados</li></ul>
+      </article>
+    </div>
+
+    <div class="panel" data-panel="pf">
+      <article class="svc svc--wide">
+        <header><span class="svc__n">05</span><h3>Contabilidade para você</h3><p>Seu CPF em dia, sem susto</p></header>
+        <ul class="svc__desc">
+          <li><b>Imposto de Renda PF</b>Declaração anual completa, feita com conferência cuidadosa para reduzir o risco de malha fina.</li>
+          <li><b>Carnê-Leão</b>Imposto mensal para quem recebe de pessoa física ou do exterior.</li>
+          <li><b>Ganho de capital</b>Apuração do imposto na venda de imóveis, veículos e outros bens.</li>
+          <li><b>ITR · Imposto Territorial Rural</b>Declaração anual do imposto do seu imóvel rural (DITR).</li>
+          <li><b>Gestão do MEI e DASN-SIMEI</b>Guias mensais e declaração anual do MEI sempre em dia.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULADORA TRIBUTÁRIA ============ -->
+<section class="calc" id="calculadora">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="tag rv">Calculadora tributária gratuita</p>
+        <h2 class="h-xl rv">Quanto você pode <span class="serif">economizar?</span></h2>
+      </div>
+      <p class="sec-head__p rv">Compare em segundos o imposto no MEI, Simples Nacional, Lucro Presumido e na CLT. Descubra o regime mais leve para o seu faturamento.</p>
+    </div>
+    <div class="calc__grid">
+      <form class="calc__form rv" id="cForm" novalidate>
+        <p class="calc__step"><span>1</span>Dados do seu negócio</p>
+        <label class="cfield">
+          <span class="cfield__l">Faturamento mensal</span>
+          <span class="cfield__money"><i>R$</i><input id="cFat" inputmode="numeric" autocomplete="off" placeholder="0,00" aria-describedby="cErr"></span>
+          <span class="cfield__chips"><button type="button" data-fat="10000">10 mil</button><button type="button" data-fat="30000">30 mil</button><button type="button" data-fat="100000">100 mil</button><button type="button" data-fat="500000">500 mil</button></span>
+          <small class="cfield__err" id="cErr" role="alert"></small>
+        </label>
+        <label class="cfield">
+          <span class="cfield__l">Atividade da empresa</span>
+          <span class="cfield__sel"><select id="cAt"></select></span>
+        </label>
+        <div class="cfield" id="cIssBox">
+          <span class="cfield__l">ISS do seu município</span>
+          <span class="cseg"><button type="button" data-iss=".02">2%</button><button type="button" data-iss=".03">3%</button><button type="button" class="on" data-iss=".05">5%</button></span>
+          <small class="cfield__hint">Em São Luís a alíquota geral é 5%.</small>
+        </div>
+        <button class="btn btn--green btn--lg calc__go" type="submit">Calcular e comparar regimes <span class="arr">→</span></button>
+        <p class="calc__fine">Estimativa gratuita e sem cadastro. Não substitui a análise de um contador.</p>
+      </form>
+
+      <div class="calc__res" id="cRes" aria-live="polite">
+        <div class="calc__empty">
+          <div class="ghost"><i></i><i></i><i></i><i></i></div>
+          <p><b>Seu comparativo aparece aqui.</b>Digite o faturamento e escolha a atividade.</p>
+        </div>
+        <div class="calc__full">
+          <p class="calc__k">Sua economia estimada</p>
+          <p class="calc__eco" id="cEco">R$ 0,00</p>
+          <p class="calc__ecol" id="cEcoLbl"></p>
+          <dl class="calc__stats">
+            <div><dt>Faturamento anual</dt><dd id="cAno"></dd></div>
+            <div><dt>Melhor regime</dt><dd id="cBest" class="g"></dd></div>
+            <div><dt>Carga no melhor regime</dt><dd id="cCarga"></dd></div>
+          </dl>
+          <ul class="calc__rows" id="cRows"></ul>
+          <a class="calc__plano" id="cPlano" href="#planos"></a>
+          <a class="btn btn--green btn--lg calc__cta" id="cGo" href="#" target="_blank" rel="noopener">Quero pagar menos imposto <span class="arr">→</span></a>
+          <details class="calc__prem">
+            <summary>Como calculamos</summary>
+            <ul>
+              <li>Simples Nacional pelas tabelas da LC 123/2006, com faturamento dos últimos 12 meses igual ao mensal × 12. Atividades com Fator R consideram pró-labore de pelo menos 28% do faturamento.</li>
+              <li>Lucro Presumido com presunção de 32% para serviços (8% IRPJ e 12% CSLL no comércio), IRPJ 15% + adicional de 10%, CSLL 9%, PIS 0,65% e COFINS 3% cumulativos.</li>
+              <li>CLT com a tabela do INSS 2026 e IRRF com a isenção até R$ 5 mil (Lei 15.270/2025). FGTS é pago pelo empregador e não sai do salário.</li>
+              <li>Não entram: INSS sobre o pró-labore, ICMS no Lucro Presumido, benefícios fiscais, a fase de teste da CBS/IBS de 2026 e a mensalidade da contabilidade.</li>
+              <li>Valores ilustrativos. O enquadramento final depende do CNAE, da cidade e da folha de pagamento.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANOS E PREÇOS ============ -->
+<section class="planos" id="planos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="tag rv">Planos e preços</p>
+        <h2 class="h-xl rv">Um plano do <span class="serif">tamanho da sua empresa.</span></h2>
+      </div>
+      <p class="sec-head__p rv">Mensalidade fixa, sem taxa escondida e sem fidelidade. Abertura de empresa grátis em qualquer plano anual.</p>
+    </div>
+    <div class="ptabs rv" role="tablist" aria-label="Regime tributário">
+      <button role="tab" class="on" aria-selected="true" data-reg="sn">Simples Nacional</button>
+      <button role="tab" aria-selected="false" data-reg="lp">Lucro Presumido</button>
+      <button role="tab" aria-selected="false" data-reg="mei">MEI</button>
+      <button role="tab" aria-selected="false" data-reg="lr">Lucro Real</button>
+    </div>
+    <div class="pgrid" id="pGrid"></div>
+    <div class="padd rv">
+      <p><b>Serviços avulsos</b>Contrate só quando precisar.</p>
+      <ul><li>Certificado digital</li><li>Declaração de Imposto de Renda</li><li>ITR</li><li>Baixa de empresa</li><li>Alteração contratual</li><li>Regularização de pendências</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONTE SEU ATENDIMENTO ============ -->
+<section class="quiz" id="comecar">
+  <div class="wrap quiz__in">
+    <div class="quiz__side">
+      <p class="tag rv">Comece em 3 toques</p>
+      <h2 class="h-xl rv">Monte seu <span class="serif">atendimento.</span></h2>
+      <p class="rv">Responda duas perguntas e a gente já recebe seu pedido no WhatsApp, explicado do seu jeito. Sem formulário, sem espera.</p>
+      <ol class="quiz__steps" id="quizSteps"><li class="is-on">Quem é você</li><li>Do que precisa</li><li>Enviar</li></ol>
+    </div>
+    <div class="quiz__box" id="quiz">
+      <div class="quiz__screen is-on" data-step="1">
+        <h3>Quem é você?</h3>
+        <div class="opts">
+          <button data-who="Ainda não tenho empresa"><b>Quero abrir</b><span>Ainda não tenho empresa</span></button>
+          <button data-who="Tenho empresa"><b>Tenho empresa</b><span>Pequena, média ou grande</span></button>
+          <button data-who="Sou MEI"><b>Sou MEI</b><span>Microempreendedor individual</span></button>
+          <button data-who="Pessoa física"><b>Pessoa física</b><span>Cuidar do meu CPF</span></button>
+        </div>
+      </div>
+      <div class="quiz__screen" data-step="2">
+        <button class="quiz__back" data-back>← voltar</button>
+        <h3>Do que você precisa?</h3>
+        <div class="opts" id="needOpts"></div>
+      </div>
+      <div class="quiz__screen" data-step="3">
+        <button class="quiz__back" data-back>← voltar</button>
+        <h3>Pronto. Sua mensagem:</h3>
+        <blockquote class="quiz__msg" id="quizMsg"></blockquote>
+        <a class="btn btn--green btn--lg" id="quizSend" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp <span class="arr">→</span></a>
+        <p class="quiz__fine">Você conversa direto com a equipe KWIK no (98) 98866-3080.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="como" id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="tag rv">100% digital</p>
+        <h2 class="h-xl rv">Sua contabilidade <span class="serif">no bolso.</span></h2>
+      </div>
+      <p class="sec-head__p rv">Nada de pilha de papel nem de fila no escritório. Você resolve pelo celular, no canal que já usa, e acompanha tudo de perto.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="step__n">01</span><h3>Chama no WhatsApp</h3><p>Conta o que precisa. Quem responde é gente que entende de contabilidade, não robô.</p></div>
+      <div class="step rv"><span class="step__n">02</span><h3>Diagnóstico</h3><p>Entendemos o seu negócio e simulamos os regimes para achar o caminho mais econômico, dentro da lei.</p></div>
+      <div class="step rv"><span class="step__n">03</span><h3>Proposta clara</h3><p>Proposta e contrato por escrito, com tudo o que está incluso. Sem taxa surpresa.</p></div>
+      <div class="step rv"><span class="step__n">04</span><h3>A KWIK assume</h3><p>Guias com aviso antes do vencimento, painel financeiro online e reunião de resultados.</p></div>
+    </div>
+    <div class="phone-row">
+      <div class="phone rv" aria-hidden="true">
+        <div class="phone__notch"></div>
+        <div class="phone__head"><span class="av">K</span><div><b>KWIK Contabilidade</b><small>online</small></div></div>
+        <div class="chat" id="chat">
+          <p class="msg in">Oi! Sua guia do DAS vence dia 20. Já deixei aqui pra você 👇</p>
+          <p class="msg in file">📄 DAS-competencia.pdf</p>
+          <p class="msg out">Perfeito, já paguei! 🙌</p>
+          <p class="msg in">Show! E o seu painel do mês já está atualizado: seu faturamento cresceu este mês 📈</p>
+        </div>
+      </div>
+      <div class="pics">
+        <figure class="rv"><img src="img/dif1.jpg" alt="Contador explicando os números da empresa para a cliente" loading="lazy"></figure>
+        <figure class="rv"><img src="img/dif3.jpg" alt="Atendimento próximo e sem juridiquês" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALORES ============ -->
+<section class="valores" id="sobre">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="tag rv">Nossos valores</p>
+        <h2 class="h-xl rv">Seis regras que <span class="serif">guiam tudo.</span></h2>
+      </div>
+      <p class="sec-head__p rv">Elas definem como a KWIK atende, decide e se comunica. Do primeiro “oi” à reunião de resultados.</p>
+    </div>
+    <div class="vals">
+      <article class="val rv"><span>01</span><h3>Clareza</h3><p>A gente fala como gente, sem juridiquês. Quem entende os números decide melhor.</p></article>
+      <article class="val rv"><span>02</span><h3>Agilidade</h3><p>Prazo fiscal não espera, e o cliente também não.</p></article>
+      <article class="val rv"><span>03</span><h3>Economia dentro da lei</h3><p>Comparar regimes e encontrar o jeito mais econômico, sempre de forma legal.</p></article>
+      <article class="val rv"><span>04</span><h3>Ética e transparência</h3><p>Nada escondido: nem nos números do cliente, nem nos nossos honorários.</p></article>
+      <article class="val rv"><span>05</span><h3>Proximidade</h3><p>A KWIK cresce junto com o cliente. Somos parceiros, não só prestadores.</p></article>
+      <article class="val rv"><span>06</span><h3>Atualização constante</h3><p>A regra muda; a gente chega antes. Reforma tributária (IBS/CBS), split payment e novas regras do MEI: traduzidas para você.</p></article>
+    </div>
+
+    <div class="founder rv">
+      <div class="founder__mono" aria-hidden="true"><span>KB</span></div>
+      <div>
+        <p class="tag">Seu contador de confiança</p>
+        <h3>Kauã Breno</h3>
+        <p class="founder__role">Fundador da KWIK Contabilidade Inteligente</p>
+        <blockquote>“A KWIK nasceu para colocar ordem nos números do seu negócio e transformar obrigação fiscal em estratégia de crescimento.”</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KWIK INDICA ============ -->
+<section class="indica" id="indica">
+  <div class="wrap indica__in">
+    <div class="indica__side">
+      <p class="tag rv">KWIK Indica</p>
+      <h2 class="h-xl rv">Sua indicação <span class="serif">vira dinheiro.</span></h2>
+      <p class="rv">Conhece alguém que precisa de contador? Indique a KWIK. Quando a empresa fechar contrato, você recebe uma comissão no PIX. Não precisa ser cliente.</p>
+      <ol class="isteps rv">
+        <li><b>Indique</b><span>Mande o contato pelo formulário ou pelo WhatsApp.</span></li>
+        <li><b>A KWIK atende</b><span>A gente conversa, entende a empresa e faz a proposta.</span></li>
+        <li><b>Você recebe</b><span>Contrato fechado, a comissão cai no seu PIX.</span></li>
+      </ol>
+      <div class="irew rv">
+        <div><small>Simples Nacional ou Lucro Presumido</small><b>R$ 100</b><span>por empresa que fechar</span></div>
+        <div><small>Lucro Real</small><b>R$ 300</b><span>por empresa que fechar</span></div>
+        <div><small>MEI</small><b>R$ 20</b><span>por MEI que fechar</span></div>
+      </div>
+      <p class="indica__fine rv">Indicou 5 empresas no ano? A próxima comissão vem em dobro.</p>
+    </div>
+    <form class="iform rv" id="iForm" novalidate>
+      <h3>Fazer uma indicação</h3>
+      <label><span>Seu nome</span><input id="iEu" autocomplete="name" placeholder="Como você se chama"></label>
+      <label><span>Quem você está indicando</span><input id="iEle" placeholder="Nome da pessoa ou da empresa"></label>
+      <label><span>WhatsApp do indicado <em>(opcional)</em></span><input id="iTel" inputmode="tel" placeholder="(98) 9 0000-0000"></label>
+      <label><span>O que ele precisa</span>
+        <span class="cfield__sel"><select id="iTipo"><option>Abrir empresa</option><option>Trocar de contador</option><option>Empresa no Simples Nacional</option><option>Empresa no Lucro Presumido ou Real</option><option>MEI</option><option>Imposto de Renda (pessoa física)</option></select></span>
+      </label>
+      <small class="cfield__err" id="iErr" role="alert"></small>
+      <button class="btn btn--green btn--lg" type="submit">Enviar indicação no WhatsApp <span class="arr">→</span></button>
+      <p class="iform__fine">Você conversa direto com a equipe KWIK. A comissão é paga após o primeiro pagamento do indicado.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap faq__in">
+    <div>
+      <p class="tag rv">Dúvidas</p>
+      <h2 class="h-xl rv">Perguntas <span class="serif">frequentes.</span></h2>
+    </div>
+    <div class="faq__list">
+      <details class="rv"><summary>A contabilidade é 100% digital mesmo?</summary><p>Sim. O atendimento é pelo WhatsApp, os documentos são enviados pelo celular, o financeiro fica num painel online e as reuniões de resultado podem ser por vídeo. Você não precisa ir a um escritório para nada.</p></details>
+      <details class="rv"><summary>Como funciona a troca de contador?</summary><p>Você fala com a gente, nós cuidamos da transição: conversamos com o contador atual, recebemos os arquivos e as obrigações em andamento, revisamos as pendências e assumimos. Sua empresa continua funcionando normalmente durante a troca.</p></details>
+      <details class="rv"><summary>Qual o nome certo para fechar uma empresa?</summary><p>O nome técnico é <b>baixa de empresa</b> (ou baixa do CNPJ). Envolve levantar os débitos (que podem ser quitados, parcelados ou ficar sob responsabilidade dos sócios), entregar as declarações finais e encerrar o registro na Junta Comercial ou Cartório, na Receita Federal, no Estado e na Prefeitura, pela REDESIM.</p></details>
+      <details class="rv"><summary>A KWIK atende empresas grandes?</summary><p>Sim. Atendemos pequenas, médias e grandes empresas, no Simples Nacional, no Lucro Presumido e no Lucro Real, com contabilidade, fiscal, departamento pessoal, BPO financeiro e consultoria.</p></details>
+      <details class="rv"><summary>Vocês atendem pessoa física?</summary><p>Sim: Imposto de Renda, Carnê-Leão, ganho de capital, ITR e gestão do MEI com a DASN-SIMEI.</p></details>
+      <details class="rv"><summary>Quanto custa?</summary><p>Depende do porte da empresa, do regime e do volume de movimento. Depois do diagnóstico você recebe uma proposta clara, com tudo o que está incluso. Sem taxa surpresa.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="fim lk-sky station" id="contato" data-shape="logo" data-bg="#F3F6F1" data-x="0" data-y="0" data-op="0" data-label="07 / Vamos crescer">
+  <svg class="fim__hill" viewBox="0 0 520 220" aria-hidden="true"><path d="M60,220 L250,70 L440,220 Z" fill="#28BE52" opacity=".18"/><path d="M200,220 L360,40 L520,220 Z" fill="#28BE52" opacity=".35"/><path d="M300,220 L430,110 L560,220 Z" fill="#28BE52"/></svg>
+  <div class="wrap fim__in">
+    <div class="lockup lockup--stack lk-txt"><svg class="lk lk-anim" viewBox="-34 -18 636 584" aria-hidden="true"><path class="lk-frame" pathLength="1" d="M592,-8 H-24 V556 H592 Z"/><path class="lk-b1" d="M63,316 L0,366 L0,547 L65,547 Z"/><path class="lk-b2" d="M168,200 L93,260 L93,547 L170,547 Z"/><path class="lk-stem" d="M200,104 H277 V547 H200 Z"/><path class="lk-leg" d="M304,375 L459,547 L580,547 L362,321 Z"/><path class="lk-arrow" d="M581,0 L428,40 L458,70 L280,254 L280,357 L515,128 L545,156 Z"/></svg><div class="lockup__t"><span class="lockup__w"><i style="--n:0">K</i><i style="--n:1">W</i><i style="--n:2">I</i><i style="--n:3">K</i></span><span class="lockup__s">Contabilidade inteligente</span></div></div>
+    <p class="fim__lines seq" style="--n:0"><b>Contabilidade | BPO | Consultoria</b><br>Planejamento e controle</p>
+    <h2 class="fim__h seq" style="--n:1">Você cuida do negócio. <span class="g">A gente cuida dos números.</span></h2>
+    <ul class="fim__contact">
+      <li class="seq" style="--n:2"><a data-wa="Olá, KWIK! Vim pelo site e quero falar com vocês." href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>(98) 98866-3080</a></li>
+      <li class="seq" style="--n:3"><a href="https://instagram.com/kwik_contabilidade" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1C4.4 2.3 2.3 4.4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.5 2.3 5.6 5.8 5.8C9 22 9.3 22 12 22s3 0 4.1-.1c3.5-.2 5.6-2.3 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.5-2.3-5.6-5.8-5.8C15 2 14.7 2 12 2Z"/></svg>@kwik_contabilidade</a></li>
+      <li class="seq" style="--n:4"><a href="https://kwikcontabilidade.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.3-3.6C8.9 5.5 8.4 6.7 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg>kwikcontabilidade.com.br</a></li>
+    </ul>
+    <div class="fim__cta seq" style="--n:5"><a class="btn btn--green btn--lg" id="fimBtn" href="#" target="_blank" rel="noopener">Fale com a KWIK <span class="arr">→</span></a></div>
+    <div class="chev" aria-hidden="true"><i style="--n:0">›</i><i style="--n:1">›</i><i style="--n:2">›</i><i style="--n:3">›</i></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img src="img/logo-kwik.png" alt="KWIK" class="foot__logo" width="141" height="40">
+    <p>Colocar ordem nos números para o seu negócio crescer.</p>
+    <p class="foot__c">© <span id="ano">2026</span> KWIK Contabilidade Inteligente · São Luís - MA<br><span class="foot__crc">CRC-MA nº ______ · Responsável técnico: Kauã Breno, CRC-MA nº ______</span></p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Olá, KWIK! Vim pelo site e quero falar com um contador." href="#" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script src="js/app.js"></script>
+<script type="module" src="js/voxel.js"></script>
+<script src="js/logo-kwik.js"></script>
+<script src="js/calc.js" defer></script>
+<script src="js/planos.js" defer></script>
+</body>
+</html>

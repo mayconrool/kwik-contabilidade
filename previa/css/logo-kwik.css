@@ -1,0 +1,127 @@
+/* ============ LOGO KWIK 2D — estilo do Reels da marca ============ */
+:root{--lk-green:#28BE52;--lk-ink:#111A19;--lk-mist:#F3F6F1;--lk-font:"Montserrat",var(--f-display)}
+
+/* fundo do Reels: névoa verde + grade fina */
+.lk-sky{background:
+  linear-gradient(rgba(17,26,25,.045) 1px,transparent 1px) 0 0/64px 64px,
+  linear-gradient(90deg,rgba(17,26,25,.045) 1px,transparent 1px) 0 0/64px 64px,
+  radial-gradient(40% 30% at 18% 22%,rgba(40,190,82,.16),transparent 70%),
+  radial-gradient(35% 28% at 82% 30%,rgba(40,190,82,.12),transparent 70%),
+  radial-gradient(45% 35% at 70% 85%,rgba(40,190,82,.14),transparent 70%),
+  radial-gradient(38% 30% at 15% 80%,rgba(40,190,82,.10),transparent 70%),
+  var(--lk-mist)}
+
+/* ---------- símbolo ---------- */
+.lk{display:block;overflow:visible}
+.lk-frame{fill:none;stroke:var(--lk-ink);stroke-width:13;stroke-linejoin:miter}
+.lk-b1,.lk-b2,.lk-stem,.lk-leg,.lk-arrow{fill:var(--lk-green)}
+.lk-b1,.lk-b2,.lk-stem{transform-box:fill-box;transform-origin:50% 100%}
+.lk-arrow{transform-box:fill-box;transform-origin:0% 100%}
+.lk-leg{transform-box:fill-box;transform-origin:0% 0%}
+
+/* estado inicial (antes de tocar) */
+.lk-anim .lk-frame{stroke-dasharray:1 1;stroke-dashoffset:1}
+.lk-anim .lk-b1,.lk-anim .lk-b2,.lk-anim .lk-stem{transform:scaleY(0)}
+.lk-anim .lk-leg{opacity:0;transform:translate(-14%,-14%)}
+.lk-anim .lk-arrow{opacity:0;transform:scale(0)}
+
+/* tocar: moldura se desenha, barras sobem, K entra, seta dispara */
+.play .lk-anim .lk-frame{animation:lkDraw .8s cubic-bezier(.65,0,.35,1) calc(var(--lkd,0s) + 0s) forwards}
+.play .lk-anim .lk-b1{animation:lkGrow .55s cubic-bezier(.2,1.4,.4,1) calc(var(--lkd,0s) + .3s) forwards}
+.play .lk-anim .lk-b2{animation:lkGrow .55s cubic-bezier(.2,1.4,.4,1) calc(var(--lkd,0s) + .4s) forwards}
+.play .lk-anim .lk-stem{animation:lkGrow .6s cubic-bezier(.2,1.3,.4,1) calc(var(--lkd,0s) + .5s) forwards}
+.play .lk-anim .lk-leg{animation:lkLeg .55s cubic-bezier(.2,1.2,.4,1) calc(var(--lkd,0s) + .72s) forwards}
+.play .lk-anim .lk-arrow{animation:lkArrow .7s cubic-bezier(.25,1.5,.45,1) calc(var(--lkd,0s) + .85s) forwards}
+@keyframes lkDraw{to{stroke-dashoffset:0}}
+@keyframes lkGrow{to{transform:none}}
+@keyframes lkLeg{to{opacity:1;transform:none}}
+@keyframes lkArrow{0%{opacity:1;transform:scale(0)}100%{opacity:1;transform:none}}
+
+/* ---------- lockup: palavra KWIK + assinatura ---------- */
+.lockup{display:flex;align-items:center;color:var(--lk-ink)}
+.lockup__t{display:flex;flex-direction:column}
+.lockup__w{display:flex;font:900 1em/1 var(--lk-font);letter-spacing:.01em}
+.lockup__w i{font-style:normal;display:inline-block}
+.lockup__s{font:600 .2em/1 var(--lk-font);letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;margin-top:.55em}
+.lk-txt .lockup__w i{opacity:0;transform:translateX(.9em);filter:blur(10px)}
+.lk-txt .lockup__s{opacity:0;letter-spacing:.9em;filter:blur(6px)}
+.play .lk-txt .lockup__w i{animation:lkLetter .6s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(var(--lkt,1.4s) + var(--n) * .07s)}
+.play .lk-txt .lockup__s{animation:lkSub .9s cubic-bezier(.2,.9,.3,1) calc(var(--lkt,1.4s) + .45s) forwards}
+@keyframes lkLetter{to{opacity:1;transform:none;filter:none}}
+@keyframes lkSub{to{opacity:1;letter-spacing:.34em;filter:none}}
+
+/* horizontal: o símbolo nasce no centro e desliza para a esquerda */
+.lockup--row{gap:.42em}
+.lockup--row .lk{height:1.22em;width:auto}
+.lockup--row.lk-txt .lk{transform:translateX(var(--shift,0px))}
+.play .lockup--row.lk-txt .lk{animation:lkShift .8s cubic-bezier(.7,0,.2,1) calc(var(--lkt,1.4s) - .15s) forwards}
+@keyframes lkShift{to{transform:none}}
+
+/* ---------- abertura (loader) ---------- */
+.loader.lk-sky{background-color:var(--lk-mist);color:var(--lk-ink);overflow:hidden}
+.loader .lockup{font-size:clamp(54px,9vw,118px);position:relative;z-index:2}
+.loader.is-out{clip-path:inset(0 0 100% 0)}
+.scribble{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.scribble path{fill:none;stroke:var(--lk-green);stroke-width:46;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.52 1.4;stroke-dashoffset:.52}
+.scribble g{transform-origin:50% 50%;transform-box:view-box}
+.play .scribble g{animation:scrZoom 1.25s cubic-bezier(.5,0,.3,1) forwards}
+.play .scribble path{animation:scrRun 1.25s cubic-bezier(.45,0,.35,1) forwards}
+@keyframes scrRun{to{stroke-dashoffset:-1.06}}
+@keyframes scrZoom{0%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(.22) rotate(18deg);opacity:.9}}
+.loader .lockup{--lkd:1s;--lkt:2.05s}
+.loader__hud{position:absolute;inset:18px 22px;display:flex;flex-direction:column;justify-content:space-between;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:rgba(17,26,25,.45);pointer-events:none;z-index:3}
+.loader__hud div{display:flex;justify-content:space-between}
+.loader__pct{position:absolute;opacity:0;pointer-events:none}
+
+/* ---------- protagonista 2D (hero e missão) ---------- */
+.logo2d{position:fixed;left:50%;top:50%;z-index:1;pointer-events:none;width:var(--sz,420px);margin:calc(var(--sz,420px) * -.46) 0 0 calc(var(--sz,420px) * -.5);transform:translate(var(--x,0px),var(--y,0px));opacity:0;will-change:transform,opacity}
+.logo2d .lk{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(17,26,25,.12))}
+.logo2d .lk g{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.logo2d.on-dark{--lk-ink:#F1F5F0}
+.logo2d.on-dark .lk{filter:drop-shadow(0 0 40px rgba(40,190,82,.25))}
+.logo2d .lk-frame{transition:stroke .6s}
+.logo2d__float{animation:lkFloat 6s ease-in-out infinite}
+@keyframes lkFloat{50%{transform:translateY(-10px) rotate(-.6deg)}}
+
+/* ---------- encerramento (CTA) ---------- */
+.fim{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:var(--s8) 0 var(--s7);overflow:hidden;color:var(--lk-ink)}
+.fim__in{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.lockup--stack{flex-direction:column;font-size:clamp(64px,9vw,120px)}
+.lockup--stack .lk{width:1.55em;height:auto;margin-bottom:.32em}
+.lockup--stack .lockup__t{align-items:center}
+.lockup--stack .lockup__s{font-size:.13em;margin-top:.7em}
+.fim .lockup--stack{--lkd:0s;--lkt:1.25s}
+.fim__lines{margin-top:var(--s3);font:500 15px/1.6 var(--lk-font);color:rgba(17,26,25,.62)}
+.fim__lines b{font-weight:600;color:var(--lk-ink)}
+.fim__contact{list-style:none;margin-top:var(--s3);display:flex;flex-direction:column;align-items:center;gap:10px;font:700 16px/1 var(--lk-font)}
+.fim__contact a{display:inline-flex;align-items:center;gap:10px}
+.fim__contact svg{width:20px;height:20px;fill:var(--lk-green);fill-rule:evenodd}
+.fim__cta{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.fim__h{font:800 clamp(26px,3vw,40px)/1.1 var(--lk-font);letter-spacing:-.01em;margin-top:var(--s4);max-width:640px}
+.fim__h .g{color:var(--lk-green)}
+.chev{display:flex;gap:2px;margin-top:var(--s4);font:900 28px/1 var(--lk-font)}
+.chev i{font-style:normal;color:var(--lk-ink);opacity:.15}
+.play .chev i{animation:chev 1.4s ease-in-out infinite;animation-delay:calc(2.6s + var(--n) * .16s)}
+@keyframes chev{0%,100%{opacity:.15;color:var(--lk-ink)}40%{opacity:1;color:var(--lk-green)}}
+.fim .seq{opacity:0;transform:translateY(14px);filter:blur(6px)}
+.fim.play .seq{animation:seqIn .7s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(1.9s + var(--n) * .14s)}
+@keyframes seqIn{to{opacity:1;transform:none;filter:none}}
+.fim__hill{position:absolute;right:-4%;bottom:-2px;width:min(520px,60vw);z-index:0;opacity:.9}
+.fim__hill path{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.fim.play .fim__hill path{animation:lkGrow 1.2s cubic-bezier(.2,1,.3,1) forwards}
+.fim.play .fim__hill path:nth-child(2){animation-delay:.15s}
+.fim.play .fim__hill path:nth-child(3){animation-delay:.3s}
+
+/* nav: símbolo novo */
+.nav__logo .lk{width:34px;height:auto}
+.nav.is-dark .nav__logo{--lk-ink:#F1F5F0}
+
+@media (max-width:760px){
+  .loader .lockup{font-size:12vw}
+  .lockup--stack{font-size:20vw}
+  .fim__lines{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html:not(.force-motion) :is(.lk-anim *,.lk-txt *,.lockup--row .lk,.fim .seq,.scribble){animation:none!important;transform:none!important;opacity:1!important;filter:none!important;stroke-dashoffset:0!important}
+  html:not(.force-motion) .scribble{display:none}
+}
